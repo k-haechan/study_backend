@@ -1,9 +1,113 @@
 # Study Backend
 
 SSAFY 스터디원 20명이 함께 사용하는 스터디 플랫폼 서비스의 백엔드입니다.
-유튜브 강의 형식의 학습 콘텐츠와 AI 퀴즈, 실시간 알림 등을 통해 효율적인 스터디 진행을 지원합니다.
+강의형 학습 콘텐츠, 포스트 기반 AI 퀴즈, SSE 실시간 알림을 제공하며, GitHub 조직 기반의 **Issue 과제 발행 · PR 인라인 코드리뷰** 프로세스와 함께 스터디를 운영했습니다.
 
-🌐 **배포 주소:** [www.ssafy-study.site](https://www.ssafy-study.site)
+🌐 **배포 주소:** [www.ssafy-study.site](https://www.ssafy-study.site) · 💻 **Frontend:** [SSAFY-SPRING-STUDY/study_frontend](https://github.com/SSAFY-SPRING-STUDY/study_frontend) · 🏛️ **Study Org:** [SSAFY-SPRING-STUDY](https://github.com/SSAFY-SPRING-STUDY)
+
+---
+
+## 서비스 화면
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/service-main.png" alt="서비스 메인 대시보드" />
+      <br /><sub><b>메인 대시보드</b> — 로그인 후 스터디·공지·관리자 진입</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/service-curriculum.png" alt="스터디 상세 및 커리큘럼" />
+      <br /><sub><b>스터디 &amp; 커리큘럼</b> — 주차별 커리큘럼 및 강의 목록</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/service-post.png" alt="마크다운 강의 포스트 상세" />
+      <br /><sub><b>강의 포스트</b> — 마크다운 학습 본문 · 코드 블록 · AI 퀴즈 진입</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/service-quiz.png" alt="AI 퀴즈 응시 화면" />
+      <br /><sub><b>AI 퀴즈</b> — Groq(Llama 3.3-70B) 기반 포스트 자동 생성 객관식 퀴즈</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/service-notifications.png" alt="SSE 실시간 알림 드롭다운" />
+      <br /><sub><b>실시간 알림 (SSE)</b> — 새 공지·강의·퀴즈 생성 시 헤더 실시간 수신</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/service-admin-members.png" alt="관리자 회원 관리" />
+      <br /><sub><b>관리자 회원 관리</b> — 스터디원 검색 · 레벨/권한 관리</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 스터디 운영 (Issue 기반 과제 · PR 코드리뷰)
+
+플랫폼 개발과 병행하여 **SSAFY Spring 백엔드 스터디(20명)**를 직접 리딩하며, 실무 협업 흐름을 체득할 수 있도록 **Issue 기반 과제 발행 → 브랜치 작업 → PR 제출 → 인라인 코드리뷰 → 승인·병합** 프로세스를 운영했습니다.
+
+### 운영 규모
+
+| 항목 | 누적 실적 | 설명 |
+|------|-----------|------|
+| **스터디원 개별 레포지토리** | **21개** | 스터디원 20명 + 리더 1명 (`SSAFY-SPRING-STUDY` 조직) |
+| **Issue 기반 과제 발행** | **103건** | Day 1 ~ Day 5 표준 Issue Template 기반 과제 배포 |
+| **과제 제출 Pull Request** | **107건** | PR Template(실행 결과 스크린샷 + 질문사항) 기반 제출 |
+| **PR 코드리뷰** | **195건** | 설계·보안·컨벤션·CS/DB 중심 코드리뷰 진행 |
+| **인라인 코드리뷰 코멘트** | **181건** | 코드 라인 단위 피드백 및 스터디원 수정 반영 루프 (+ 일반 코멘트 19건) |
+
+### 과제 및 코드리뷰 워크플로우
+
+```mermaid
+flowchart LR
+    I["1. Issue 발행\n(Day 1~5 템플릿)"] --> B["2. 브랜치 생성\nfeature/{Name}/{Issue}"]
+    B --> P["3. 구현 & PR 제출\n(실행 스크린샷 + 질문)"]
+    P --> R["4. 인라인 코드리뷰\n(설계 · 보안 · 컨벤션 · CS)"]
+    R -->|피드백 반영| P
+    R -->|Approve| M["5. main 병합"]
+```
+
+### 단계별 과제 커리큘럼 (Day 1 ~ Day 5)
+
+| 단계 | 과제 주제 | 핵심 학습 내용 |
+|------|-----------|----------------|
+| **Day 1** | Spring Boot 기초 — Hello API 구현 | 프로젝트 초기 세팅 및 첫 번째 REST API 작성 |
+| **Day 2** | Post CRUD API 구현 (인메모리) | 계층 분리(Controller-Service-Repository), Lombok, DTO 설계 |
+| **Day 3** | 회원가입 / 로그인 / 로그아웃 / 내 정보 조회 | 세션 기반 인증(`SessionManager`), `Authorization: Bearer` 헤더 처리 |
+| **Day 4** | 공통 응답 DTO · 전역 예외처리 · 인증 리팩토링 | `ApiResponse` 통일, `@RestControllerAdvice` 예외 처리, 작성자 권한 검증 |
+| **Day 5** | Spring Data JPA를 활용한 DB 영속화 | Docker Compose MySQL 8.0, `.env` 분리, `JpaRepository`, `@Transactional` Dirty Checking |
+
+<p align="center">
+  <img src="docs/images/study-issue-assignment.png" alt="Issue 기반 Day 5 과제 템플릿 화면" width="90%" />
+</p>
+
+### PR 코드리뷰 핵심 피드백 포인트
+
+| 영역 | 주요 코드리뷰 내용 |
+|------|-------------------|
+| **보안 & 예외 설계** | 로그인 실패 시 브루트포스 계정 열거 방지를 위해 `404` 대신 `401 Unauthorized` 반환 유도, 세션 토큰 만료·탈취 시나리오 점검 |
+| **레이어 책임 & RESTful** | 로그인 검증을 DB 쿼리가 아닌 Service 계층에서 처리하는 유지보수 기준, `PUT /posts/{id}`의 RESTful 의미와 세션 기반 작성자 주입 |
+| **자료구조 · DB 인덱스** | Repository 조회 구현 방식별 시간복잡도 비교 및 MySQL B-Tree 인덱스 구조 학습 유도 |
+| **객체지향 & 컨벤션** | Entity ID Setter 금지(불변성), 방어적 복사, `record` DTO + `fromEntity` 정적 팩토리 메서드, `@ResponseStatus` vs `ResponseEntity` 기준 |
+| **JPA & 트랜잭션** | `@RequiredArgsConstructor` + `private final` 생성자 주입, `JpaRepository`의 `@Repository` 생략 이유, `@Transactional(readOnly = true)` 분리 |
+
+<details open>
+<summary><b>실제 PR 인라인 코드리뷰 사례 ① — 레이어 책임 · RESTful 설계 · 상태코드 리뷰</b></summary>
+<br />
+<p align="center">
+  <img src="docs/images/study-pr-review-architecture.png" alt="PR 인라인 코드리뷰 사례 1 — 아키텍처 및 RESTful 설계" width="90%" />
+</p>
+</details>
+
+<details>
+<summary><b>실제 PR 인라인 코드리뷰 사례 ② — Java Record DTO · Stream 리팩토링 상호 피드백 루프</b></summary>
+<br />
+<p align="center">
+  <img src="docs/images/study-pr-review-feedback.png" alt="PR 인라인 코드리뷰 사례 2 — DTO Record 및 Stream 상호 피드백" width="90%" />
+</p>
+</details>
 
 ---
 
@@ -22,15 +126,15 @@ SSAFY 스터디원 20명이 함께 사용하는 스터디 플랫폼 서비스의
 
 ---
 
-## 주요 기능
+## 주요 기능 및 설계 하이라이트
 
-- **인증/인가** — JWT 기반 Access/Refresh 토큰, Spring Security
-- **회원 관리** — 회원가입, 프로필 수정, 관리자 회원 조회/수정
-- **학습 콘텐츠** — 스터디 · 커리큘럼 · 포스트 CRUD
-- **AI 퀴즈** — Groq API를 활용한 포스트 기반 퀴즈 자동 생성 및 채점
-- **이미지 업로드** — AWS S3 Presigned URL 방식
-- **실시간 알림** — Server-Sent Events (SSE)
-- **공지사항** — 공지 CRUD
+- **인증/인가** — Cookie 기반 JWT Access/Refresh 토큰, Redis 토큰 관리, Spring Security 역할(`ROLE_USER`/`ROLE_ADMIN`) 분리
+- **회원 관리** — 회원가입, 프로필·비밀번호 수정, 관리자 회원 조회/레벨·권한 수정
+- **학습 콘텐츠** — 스터디 · 커리큘럼 · 마크다운 포스트 · 댓글/대댓글 CRUD
+- **AI 퀴즈 파이프라인** — `GroqClient`(Llama 3.3-70B)로 포스트 본문을 객관식 퀴즈(`Quiz`/`QuizQuestion`/`QuizOption`)로 자동 생성하고, 응시 제출 시 서버 자동 채점 및 시도 이력(`QuizAttempt`) 저장
+- **S3 Presigned URL & 고아 이미지 정리** — 클라이언트가 S3에 직접 업로드하도록 Presigned URL 발급 후, `ImageStatus`로 임시/확정 상태를 추적하고 `ImageCleanupScheduler`로 미연결 고아 이미지를 주기적으로 정리
+- **이벤트 기반 비동기 실시간 알림 (SSE)** — `NotificationCreatedEvent` → `NotificationEventListener` → `NotificationPushService` 구조로 도메인 로직과 알림 전송을 디커플링하고, `EmitterRepository`로 SSE 연결 관리
+- **공지사항** — 공지 CRUD 및 등록 시 알림 발행
 
 ---
 
@@ -169,17 +273,18 @@ docker-compose -f docker-compose.dev.yml up -d
 ## 프로젝트 구조
 
 ```
-src/main/java/com/study/backend/
+src/main/java/ssafy/study/backend/
 ├── domain/
-│   ├── auth/          # 인증/인가
-│   ├── member/        # 회원 관리
+│   ├── auth/          # 인증/인가 (JWT, 로그인/로그아웃/갱신)
+│   ├── member/        # 회원 및 관리자 회원 관리
 │   ├── edu/           # 교육 콘텐츠 (study, curriculum, post, quiz, comment, image, notice)
-│   ├── notification/  # 실시간 알림
-│   └── admin/         # 관리자
+│   └── notification/  # 이벤트 기반 SSE 실시간 알림
 └── global/
-    ├── security/      # JWT, Security 설정
-    ├── aws/           # S3 연동
-    ├── ai/            # Groq 클라이언트
+    ├── security/      # JWT, Security, CORS 설정
+    ├── aws/           # S3 Presigned URL 연동
+    ├── ai/            # Groq API 클라이언트
+    ├── cookie/        # JWT 쿠키 유틸
+    ├── config/        # JPA, Async, Schedule 설정
     ├── exception/     # 전역 예외 처리
     └── response/      # 공통 응답 포맷
 ```
@@ -302,7 +407,7 @@ GitHub Release 발행
 다음 배포 시: green → blue 로 반전
 ```
 
-배포 스크립트 위치: `deploy/deploy.sh`
+배포 스크립트 위치: `server/deploy.sh`
 
 ### Nginx 설정
 
@@ -358,8 +463,8 @@ sudo chown -R ssm-user:ssm-user /home/ssm-user/app
 # 4. 환경 변수 파일 작성
 vi /home/ssm-user/app/.env
 
-# 5. 배포 스크립트 배치 (저장소의 deploy/deploy.sh 복사)
-cp deploy/deploy.sh /home/ssm-user/app/deploy/deploy.sh
+# 5. 배포 스크립트 배치 (저장소의 server/deploy.sh 복사)
+cp server/deploy.sh /home/ssm-user/app/deploy/deploy.sh
 chmod +x /home/ssm-user/app/deploy/deploy.sh
 
 # 6. Nginx 설정 파일 배치
