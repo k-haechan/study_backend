@@ -1,9 +1,9 @@
 # Study Backend
 
 SSAFY 스터디원 20명이 함께 사용하는 스터디 플랫폼 서비스의 백엔드입니다.
-강의형 학습 콘텐츠, 포스트 기반 AI 퀴즈, SSE 실시간 알림을 제공하며, GitHub 조직 기반의 **Issue 과제 발행 · PR 인라인 코드리뷰** 프로세스와 함께 스터디를 운영했습니다.
+강의형 학습 콘텐츠, 포스트 기반 AI 퀴즈, SSE 실시간 알림을 제공하며, **온라인 강의(YouTube) + Issue 기반 과제 · PR 코드리뷰 + 오프라인 실습 및 Q&A** 결합 방식으로 스터디를 운영했습니다.
 
-🌐 **배포 주소:** [www.ssafy-study.site](https://www.ssafy-study.site) · 💻 **Frontend:** [SSAFY-SPRING-STUDY/study_frontend](https://github.com/SSAFY-SPRING-STUDY/study_frontend) · 🏛️ **Study Org:** [SSAFY-SPRING-STUDY](https://github.com/SSAFY-SPRING-STUDY)
+🌐 **배포 주소:** [www.ssafy-study.site](https://www.ssafy-study.site) · 🎬 **YouTube 강의:** [@서울_17반_김해찬](https://www.youtube.com/@%EC%84%9C%EC%9A%B8_17%EB%B0%98_%EA%B9%80%ED%95%B4%EC%B0%AC) · 💻 **Frontend:** [SSAFY-SPRING-STUDY/study_frontend](https://github.com/SSAFY-SPRING-STUDY/study_frontend) · 🏛️ **Study Org:** [SSAFY-SPRING-STUDY](https://github.com/SSAFY-SPRING-STUDY)
 
 ---
 
@@ -44,11 +44,44 @@ SSAFY 스터디원 20명이 함께 사용하는 스터디 플랫폼 서비스의
 
 ---
 
-## 스터디 운영 (Issue 기반 과제 · PR 코드리뷰)
+## 스터디 운영 (온라인 강의 · Issue 과제 · PR 코드리뷰 · 오프라인 실습)
 
-플랫폼 개발과 병행하여 **SSAFY Spring 백엔드 스터디(20명)**를 직접 리딩하며, 실무 협업 흐름을 체득할 수 있도록 **Issue 기반 과제 발행 → 브랜치 작업 → PR 제출 → 인라인 코드리뷰 → 승인·병합** 프로세스를 운영했습니다.
+플랫폼 개발과 병행하여 **SSAFY Spring 백엔드 스터디(20명)**를 직접 리딩하며, 이론 학습부터 실무 협업·현장 디버깅까지 이어지는 **3단계 하이브리드 운영 모델**로 스터디를 진행했습니다.
 
-### 운영 규모
+- **① 온라인 강의 (YouTube + 플랫폼 교안 · AI 퀴즈):** 직접 촬영한 유튜브 강의와 플랫폼 마크다운 교안·AI 퀴즈로 핵심 개념 선행 학습
+- **② Issue 기반 과제 & PR 인라인 코드리뷰:** 표준 Issue 템플릿 기반 과제 발행, `feature/{Name}/{Issue}` 브랜치 작업, PR 인라인 코드리뷰 후 `main` 병합
+- **③ 오프라인 실습 및 Q&A:** 스터디원들과 함께하는 오프라인 실습 세션에서 구현 중 막히는 이슈를 실시간 디버깅하고 설계 Q&A 진행
+
+### 전체 스터디 진행 흐름
+
+```mermaid
+flowchart LR
+    L["1. 온라인 강의\n(YouTube · 플랫폼 교안 · AI 퀴즈)"] --> I["2. Issue 과제 발행\n(Day 1~5 템플릿)"]
+    I --> B["3. 브랜치 구현 & PR\nfeature/{Name}/{Issue}"]
+    B --> R["4. PR 인라인 코드리뷰\n(설계 · 보안 · 컨벤션 · CS)"]
+    R -->|피드백 반영| B
+    R -->|Approve & Merge| O["5. 오프라인 실습 & Q&A\n(실시간 디버깅 · 심화 토론)"]
+```
+
+### 온라인 강의 (YouTube)
+
+스터디 플랫폼 교안을 기반으로 직접 제작·업로드한 유튜브 강의 영상으로 개념과 실습을 사전 학습할 수 있도록 지원했습니다.
+
+📺 **강의 채널:** [서울_17반_김해찬 (`@서울_17반_김해찬`)](https://www.youtube.com/@%EC%84%9C%EC%9A%B8_17%EB%B0%98_%EA%B9%80%ED%95%B4%EC%B0%AC)
+
+| # | 강의 제목 | 재생 시간 | 링크 |
+|---|-----------|-----------|------|
+| 1 | 백엔드 기초 / 인터넷과 웹의 이해 1 | 23:32 | [시청하기](https://www.youtube.com/watch?v=Z1hg8EuXi8k) |
+| 2 | 백엔드 기초 / 인터넷과 웹의 이해 2 | 15:44 | [시청하기](https://www.youtube.com/watch?v=aAbP12QoTzw) |
+| 3 | 백엔드 기초 / 웹 서버와 웹 어플리케이션 서버 1 | 13:54 | [시청하기](https://www.youtube.com/watch?v=SCwvkXX8ZEo) |
+| 4 | 백엔드 기초 / 웹 서버와 웹 어플리케이션 서버 2 | 14:52 | [시청하기](https://www.youtube.com/watch?v=ANCwNlhHfr8) |
+| 5 | 과제 1 실습영상 | 28:20 | [시청하기](https://www.youtube.com/watch?v=VUPNUoiCIG0) |
+
+<p align="center">
+  <img src="docs/images/study-youtube-lectures.png" alt="YouTube 스터디 온라인 강의 채널 화면" width="90%" />
+</p>
+
+### Issue 과제 & PR 코드리뷰 운영 규모
 
 | 항목 | 누적 실적 | 설명 |
 |------|-----------|------|
@@ -57,17 +90,6 @@ SSAFY 스터디원 20명이 함께 사용하는 스터디 플랫폼 서비스의
 | **과제 제출 Pull Request** | **107건** | PR Template(실행 결과 스크린샷 + 질문사항) 기반 제출 |
 | **PR 코드리뷰** | **195건** | 설계·보안·컨벤션·CS/DB 중심 코드리뷰 진행 |
 | **인라인 코드리뷰 코멘트** | **181건** | 코드 라인 단위 피드백 및 스터디원 수정 반영 루프 (+ 일반 코멘트 19건) |
-
-### 과제 및 코드리뷰 워크플로우
-
-```mermaid
-flowchart LR
-    I["1. Issue 발행\n(Day 1~5 템플릿)"] --> B["2. 브랜치 생성\nfeature/{Name}/{Issue}"]
-    B --> P["3. 구현 & PR 제출\n(실행 스크린샷 + 질문)"]
-    P --> R["4. 인라인 코드리뷰\n(설계 · 보안 · 컨벤션 · CS)"]
-    R -->|피드백 반영| P
-    R -->|Approve| M["5. main 병합"]
-```
 
 ### 단계별 과제 커리큘럼 (Day 1 ~ Day 5)
 
